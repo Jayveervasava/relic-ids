@@ -99,6 +99,6 @@ cd ../.. && python train_models.py --data data && python -m pytest -q
   author = {Jayveer Vasava},
   title  = {Beyond 99\% Accuracy: A Critical Review and Re-evaluation of AI-Based Intrusion Detection for Cloud Environments},
   year   = {2026},
-  note   = {Parul University. https://github.com/jayveerv/relic-ids}
+  note   = {Parul University. https://github.com/jayveervasava/relic-ids}
 }
 ```

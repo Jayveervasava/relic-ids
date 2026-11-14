@@ -56,4 +56,4 @@ with st.expander("What runs where"):
         "run as Administrator with [Npcap](https://npcap.com) installed on Windows, or with `sudo` on Linux.\n"
         "- Analysis history is stored in a local SQLite file (`relic_history.db`).")
 
-st.caption("Jayveer Vasava, M.Tech Cyber Security, Parul University. Code: github.com/jayveerv/relic-ids")
+st.caption("Jayveer Vasava, M.Tech Cyber Security, Parul University. Code: github.com/jayveervasava/relic-ids")
