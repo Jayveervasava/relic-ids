@@ -6,7 +6,7 @@
 
 RELIC-IDS reads packet captures, flow CSV files or live traffic, groups packets into flows, scores every flow with three independent detection layers, explains each alert and keeps a history you can export as a PDF incident report.
 
-It accompanies the paper *Beyond 99% Accuracy: A Critical Review and Re-evaluation of AI-Based Intrusion Detection for Cloud Environments* (Jayveer Vasava, M.Tech Cyber Security, Parul University), included in [`paper/`](paper/) as an IEEE two-column PDF (`Beyond_99_Accuracy_IEEE.pdf`), its LaTeX source (`paper/ieee/`) and a single-column version.
+The research behind it (Jayveer Vasava, M.Tech Cyber Security, Parul University) is being written up as two journal manuscripts: a critical review of how AI-based intrusion detection is evaluated, and a research article on the RELIC-IDS reliability tests and this detector. They will be linked here once submitted. All experiment code and result files are already in [`experiments/`](experiments/).
 
 ![Detect page](docs/screenshots/detect_results.png)
 
@@ -76,7 +76,6 @@ samples/                  demo capture with ground truth, normal baseline captur
 train_models.py           retrain the app models (needs UNSW-NB15 in data/)
 tests/                    pytest suite (feature formulas, rules, pipeline, model)
 experiments/              paper experiments: code, results JSON, figures
-paper/                    the paper (PDF)
 ```
 
 ## Reproduce the research
@@ -95,10 +94,10 @@ cd ../.. && python train_models.py --data data && python -m pytest -q
 
 ## Cite
 ```
-@misc{vasava2026beyond,
+@software{vasava2026relic,
   author = {Jayveer Vasava},
-  title  = {Beyond 99\% Accuracy: A Critical Review and Re-evaluation of AI-Based Intrusion Detection for Cloud Environments},
+  title  = {RELIC-IDS: Reliability Tests and a Hybrid Detector for Machine-Learning Intrusion Detection},
   year   = {2026},
-  note   = {Parul University. https://github.com/jayveervasava/relic-ids}
+  url    = {https://github.com/jayveervasava/relic-ids}
 }
 ```

@@ -69,7 +69,7 @@ with g2:
     st.plotly_chart(gauge(pl, "Hardened model (no TTL): attack probability"), use_container_width=True)
     st.markdown(("**Detected**" if pl >= 0.5 else "**Missed: the attack evaded this model**"))
 
-st.info("In the paper's test, setting the TTL of detected UNSW-NB15 attacks to the benign median let 99.8% of them "
+st.info("In the RELIC-IDS mimicry test (R4), setting the TTL of detected UNSW-NB15 attacks to the benign median let 99.8% of them "
         "evade the standard XGBoost model. Dropping TTL-type features cost only 0.002 F1 on the official test set "
         f"(standard {full['metrics']['f1']:.3f}, hardened {live['metrics']['f1']:.3f}), so the hardened model is the "
         "one RELIC-IDS uses for live traffic.")

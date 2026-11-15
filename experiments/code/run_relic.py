@@ -1,6 +1,6 @@
 """
 RELIC-IDS: Reliability Evaluation for Learning-based Intrusion detection in Cloud
-Extension experiments for the paper "Beyond 99% Accuracy".
+Reliability tests R1-R5 reported in the RELIC-IDS research article.
 
 R1  Zero-day test        : NSL-KDD test attacks split into types seen / unseen in training
 R2  False-alarm control  : decision threshold chosen on a validation split for target FPR (5%, 1%)
