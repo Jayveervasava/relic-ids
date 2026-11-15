@@ -5,13 +5,10 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from relic import engine
-from relic.ui import style, SAMPLES
+from relic.ui import style, SAMPLES, page_header, footer
 
 style()
-st.title("Attack lab")
-st.markdown("Act as the attacker: take a real attack record from UNSW-NB15 and change what an attacker controls. "
-            "Watch whether each model still detects it. The **standard model** uses all 42 features, including the IP "
-            "time-to-live (TTL). The **hardened model** drops TTL and other testbed artefacts.")
+page_header("Research · adversarial mimicry", "Attack lab", "Act as the attacker: take a real attack record from UNSW-NB15 and change what an attacker controls. The <b>standard model</b> uses all 42 features, including the IP time-to-live (TTL); the <b>hardened model</b> drops TTL and other testbed artefacts. Watch which one still detects the attack.")
 
 data = pd.read_csv(os.path.join(SAMPLES, "unsw_test_sample.csv"))
 full, live = engine.load("full"), engine.load("live")
@@ -76,3 +73,4 @@ st.info("In the paper's test, setting the TTL of detected UNSW-NB15 attacks to t
         "evade the standard XGBoost model. Dropping TTL-type features cost only 0.002 F1 on the official test set "
         f"(standard {full['metrics']['f1']:.3f}, hardened {live['metrics']['f1']:.3f}), so the hardened model is the "
         "one RELIC-IDS uses for live traffic.")
+footer()

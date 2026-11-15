@@ -10,11 +10,10 @@ import streamlit as st
 from relic import baseline as bl_mod, engine, pipeline, report, store
 from relic.features import extract_pcap, capture_live, FEATURE_COLS
 from relic.rules import RuleConfig
-from relic.ui import style, ensure_state, SAMPLES, MODELS, SEV_COLOR, type_color
+from relic.ui import style, ensure_state, page_header, footer, SAMPLES, MODELS, SEV_COLOR, type_color
 
 style(); ensure_state()
-st.title("Detect")
-st.caption("Choose traffic to analyse, check the settings in the sidebar, then run the analysis.")
+page_header("Detection · rules + site baseline + ML", "Detect", "Choose traffic to analyse, check the settings in the sidebar, then run the analysis. Every alert keeps the evidence that triggered it.")
 
 # ------------------------------------------------------------------ sidebar settings
 with st.sidebar:
@@ -257,3 +256,4 @@ if res is not None:
     d3.download_button("Download incident report (PDF)",
                        report.build_pdf(meta["label"], sm, res, meta["settings"]), "relic_report.pdf", "application/pdf")
     st.page_link("pages/investigate.py", label="Investigate these alerts", icon=":material/manage_search:")
+footer()

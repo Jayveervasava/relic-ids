@@ -1,0 +1,102 @@
+{
+ "incidents": [
+  {
+   "detector": "SYN flood",
+   "attack_type": "DoS",
+   "severity": "High",
+   "flows": 1500,
+   "sources": 1471,
+   "targets": [
+    "10.0.0.100"
+   ],
+   "evidence": "612 half-open connections to 10.0.0.100:80 from 606 sources in 10 s"
+  },
+  {
+   "detector": "UDP flood",
+   "attack_type": "DoS",
+   "severity": "High",
+   "flows": 1189,
+   "sources": 1,
+   "targets": [
+    "10.0.0.53"
+   ],
+   "evidence": "530 unanswered UDP flows from 192.168.56.77 to 10.0.0.53 in 10 s"
+  },
+  {
+   "detector": "Port scan",
+   "attack_type": "Reconnaissance",
+   "severity": "Medium",
+   "flows": 1024,
+   "sources": 1,
+   "targets": [
+    "10.0.0.100"
+   ],
+   "evidence": "192.168.56.66 probed 1024 ports on 10.0.0.100"
+  },
+  {
+   "detector": "Brute force",
+   "attack_type": "Brute force",
+   "severity": "High",
+   "flows": 150,
+   "sources": 1,
+   "targets": [
+    "10.0.0.100"
+   ],
+   "evidence": "150 short http sessions from 192.168.56.88 to 10.0.0.100 in 60 s"
+  },
+  {
+   "detector": "Site baseline",
+   "attack_type": "Anomaly",
+   "severity": "Low",
+   "flows": 17,
+   "sources": 11,
+   "targets": [
+    "10.0.0.100",
+    "10.0.0.22",
+    "10.0.0.53"
+   ],
+   "evidence": "Unusual for this network (anomaly score 0.61)"
+  }
+ ],
+ "severity_counts": {
+  "High": 2839,
+  "Medium": 1024,
+  "Low": 17
+ },
+ "alerts": 3880,
+ "packets": 8998,
+ "flows": 4123,
+ "extract_seconds": 1.0249812602996826,
+ "baseline_threshold": 0.5925323598949905,
+ "per_scenario": {
+  "Normal": {
+   "flows": 260,
+   "L3_ml_only": 0.8038461538461539,
+   "L1_rules": 0.0,
+   "L2_baseline": 0.06538461538461539,
+   "combined": 0.06538461538461539
+  },
+  "Port scan": {
+   "flows": 1024,
+   "L3_ml_only": 0.0205078125,
+   "L1_rules": 1.0,
+   "L2_baseline": 1.0,
+   "combined": 1.0
+  },
+  "DoS floods": {
+   "flows": 2689,
+   "L3_ml_only": 0.024544440312383786,
+   "L1_rules": 1.0,
+   "L2_baseline": 0.44105615470435106,
+   "combined": 1.0
+  },
+  "Brute force": {
+   "flows": 150,
+   "L3_ml_only": 0.30666666666666664,
+   "L1_rules": 1.0,
+   "L2_baseline": 0.96,
+   "combined": 1.0
+  }
+ },
+ "ground_truth_rows": 24
+}

@@ -5,12 +5,10 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from relic.ui import style, ROOT, MODELS
+from relic.ui import style, ROOT, MODELS, page_header, footer
 
 style()
-st.title("Research results")
-st.markdown("Results from the paper *Beyond 99% Accuracy: A Critical Review and Re-evaluation of AI-Based Intrusion "
-            "Detection for Cloud Environments*. Every number comes from the released experiment scripts.")
+page_header("Research · RELIC-IDS reliability tests", "Research results", "Five learners evaluated on the official NSL-KDD and UNSW-NB15 test files, then stress-tested for unseen attacks, false-alarm control and deployment cost. Every number is read from the released experiment result files.")
 
 R = json.load(open(os.path.join(ROOT, "experiments", "results", "results.json")))
 Q = json.load(open(os.path.join(ROOT, "experiments", "results", "relic.json")))
@@ -70,3 +68,4 @@ mc = pd.DataFrame({k: {m: v[m] for m in ("accuracy", "precision", "recall", "f1"
 mc["model"] = mc["model"].map({"full": "Standard (42 features)", "live": "Hardened, no TTL (35 features)"})
 st.dataframe(mc.round(4), hide_index=True, use_container_width=True)
 st.caption("XGBoost, UNSW-NB15 official partitions. type_accuracy = 10-class attack-type accuracy.")
+footer()

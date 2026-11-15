@@ -3,10 +3,10 @@ import plotly.express as px
 import streamlit as st
 
 from relic import engine, store
-from relic.ui import style, sev_badge, type_color
+from relic.ui import style, sev_badge, type_color, page_header, footer
 
 style()
-st.title("Investigate alerts")
+page_header("Detection · alert history", "Investigate alerts", "Browse every saved run, filter alerts and open one to see why it fired, with SHAP contributions and suggested actions.")
 
 runs = store.runs()
 if runs.empty:
@@ -93,3 +93,4 @@ with c2:
         st.caption("Positive bars push the dataset model towards 'attack'. Rule and baseline alerts are explained by the evidence on the left.")
     else:
         st.caption("The saved flows for this run were not found, so feature contributions cannot be shown.")
+footer()
