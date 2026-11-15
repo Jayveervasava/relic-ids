@@ -241,7 +241,7 @@ def sev_badge(sev: str) -> str:
 
 
 def footer():
-    html('<div class="rl-foot"><span>RELIC-IDS · Jayveer Vasava · M.Tech Cyber Security, Parul University</span>'
+    html('<div class="rl-foot"><span>RELIC-IDS · Jayveer Vasava &amp; Jimil Jingar · Parul University</span>'
          '<span><a href="https://github.com/jayveervasava/relic-ids" target="_blank">github.com/jayveervasava/relic-ids</a>'
          ' · every number on this site is read from the released result files</span></div>')
 

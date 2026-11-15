@@ -24,6 +24,6 @@ st.navigation(pages).run()
 with st.sidebar:
     st.markdown(
         '<div style="margin-top:18px;padding-top:14px;border-top:1px solid #1e2938;font:400 .72rem \'IBM Plex Mono\',monospace;'
-        'color:#7d8ba0;line-height:1.7">RELIC-IDS v2.0<br>Developed by Jayveer Vasava<br>'
+        'color:#7d8ba0;line-height:1.7">RELIC-IDS v2.0<br>Developed by Jayveer Vasava<br>&amp; Jimil Jingar<br>'
         '<a href="https://github.com/jayveervasava/relic-ids" style="color:#2ee6b6;text-decoration:none">Source code on GitHub</a></div>',
         unsafe_allow_html=True)

@@ -6,7 +6,7 @@
 
 RELIC-IDS reads packet captures, flow CSV files or live traffic, groups packets into flows, scores every flow with three independent detection layers, explains each alert and keeps a history you can export as a PDF incident report.
 
-The research behind it (Jayveer Vasava, M.Tech Cyber Security, Parul University) is being written up as two journal manuscripts: a critical review of how AI-based intrusion detection is evaluated, and a research article on the RELIC-IDS reliability tests and this detector. They will be linked here once submitted. All experiment code and result files are already in [`experiments/`](experiments/).
+The research behind it (Jayveer Vasava and Jimil Jingar, Parul University) is being written up as two journal manuscripts: a critical review of how AI-based intrusion detection is evaluated, and a research article on the RELIC-IDS reliability tests and this detector. They will be linked here once submitted. All experiment code and result files are already in [`experiments/`](experiments/).
 
 ![Detect page](docs/screenshots/detect_results.png)
 
@@ -95,7 +95,7 @@ cd ../.. && python train_models.py --data data && python -m pytest -q
 ## Cite
 ```
 @software{vasava2026relic,
-  author = {Jayveer Vasava},
+  author = {Jayveer Vasava and Jimil Jingar},
   title  = {RELIC-IDS: Reliability Tests and a Hybrid Detector for Machine-Learning Intrusion Detection},
   year   = {2026},
   url    = {https://github.com/jayveervasava/relic-ids}

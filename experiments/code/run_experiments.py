@@ -1,6 +1,6 @@
 """
 AI-based IDS experiments for: "AI-Based Intrusion Detection Systems for Cloud Environments"
-Author: Jayveer Vasava (M.Tech Cyber Security, Parul University)
+Authors: Jayveer Vasava and Jimil Jingar (Parul University)
 
 Datasets : NSL-KDD (KDDTrain+ / KDDTest+), UNSW-NB15 (official training / testing sets)
 Models   : Logistic Regression, Decision Tree, Random Forest, XGBoost, MLP (DNN)
