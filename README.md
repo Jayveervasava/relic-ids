@@ -27,7 +27,7 @@ The research behind it (Jayveer Vasava, M.Tech Cyber Security, Parul University)
 
 Why three layers: on the bundled demo capture the dataset model alone flagged 80% of normal flows and caught under 3% of the scan and flood traffic, while the rules caught every scripted attack with no false alarms on normal hosts. The full demo result is 100% detection of all four attack scenarios with 6.5% of normal flows flagged (by the baseline layer, as Low severity).
 
-The live-traffic model drops TTL and other testbed artefacts. This costs 0.002 F1 on the official test set but removes the one-feature evasion shown in the paper, where setting TTL to its benign median let 99.8% of detected attacks evade the standard model.
+The live-traffic model drops TTL and other testbed artefacts. This costs 0.002 F1 on the official test set but removes the one-feature evasion found in the RELIC-IDS experiments (test R4), where setting TTL to its benign median let 99.8% of detected attacks evade the standard model.
 
 ## Quick start
 
@@ -74,7 +74,7 @@ relic/store.py            SQLite history; relic/report.py PDF reports
 models/                   trained models + model card
 samples/                  demo capture with ground truth, normal baseline capture, UNSW-NB15 test sample, generator script
 train_models.py           retrain the app models (needs UNSW-NB15 in data/)
-tests/                    pytest suite (feature formulas, rules, pipeline, model)
+tests/                    pytest suite, 30 tests (flow builder, each rule, baseline, model, pipeline, report, history, result files)
 experiments/              paper experiments: code, results JSON, figures
 ```
 
