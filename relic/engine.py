@@ -17,7 +17,16 @@ SEVERITY = {"Normal": "None", "Reconnaissance": "Medium", "Analysis": "Medium", 
 
 @lru_cache(maxsize=2)
 def load(name: str = "live") -> dict:
-    return joblib.load(os.path.join(MODEL_DIR, f"relic_{name}.joblib"))
+    """Load a bundle. Trees are stored as XGBoost UBJSON bytes, which load the same on Windows and Linux
+    (a pickled XGBClassifier saved on Linux does not)."""
+    from xgboost import XGBClassifier
+    b = joblib.load(os.path.join(MODEL_DIR, f"relic_{name}.joblib"))
+    for k in ("binary", "multiclass"):
+        if isinstance(b[k], (bytes, bytearray)):
+            m = XGBClassifier()
+            m.load_model(bytearray(b[k]))
+            b[k] = m
+    return b
 
 
 def _prepare(bundle: dict, df: pd.DataFrame) -> np.ndarray:

@@ -75,7 +75,8 @@ def main(data):
             n_train=len(tr), n_test=len(te), n_features=len(feats), train_seconds=time.time() - t0)
         benign_median = tr.loc[tr["label"] == 0, num].median().to_dict()
         bundle = dict(name=name, features=feats, cat=cat, num=num, pre=pre, enc_names=enc_names,
-                      binary=binm, multiclass=mcm, classes=le.classes_.tolist(), presets=presets,
+                      binary=bytes(binm.get_booster().save_raw("ubj")),
+                      multiclass=bytes(mcm.get_booster().save_raw("ubj")), classes=le.classes_.tolist(), presets=presets,
                       metrics=metrics, benign_median=benign_median)
         joblib.dump(bundle, os.path.join("models", f"relic_{name}.joblib"), compress=3)
         report[name] = {k: v for k, v in metrics.items()} | {"presets": presets}
